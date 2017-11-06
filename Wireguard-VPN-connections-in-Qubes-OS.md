@@ -25,18 +25,25 @@ sudo dnf install wireguard-dkms wireguard-tools
 qvm-copy-to-vm vpn /lib/modules/extra/wireguard.ko
 ```
 
-4. Switch to the vpn VM and type:
+4. Switch to the debian-9 template and type:
 ```
 sudo su -
-cp QubesIncoming/sourcevmname/wireguard.ko /rw/config
-
 echo "deb http://deb.debian.org/debian/ unstable main" > /etc/apt/sources.list.d/unstable-wireguard.list
 printf 'Package: *\nPin: release a=unstable\nPin-Priority: 150\n' > /etc/apt/preferences.d/limit-unstable
 apt update
 apt install wireguard-tools
 ```
 
-5. Since module folders are read-only, load required modules from /rw/config using a script. Add to /rw/config/rc.local:
+Then shutdown the template.
+
+5. Since module folders are read-only, load required modules from /rw/config using a script.
+
+In the vpn appVM run:
+```
+cp QubesIncoming/sourcevmname/wireguard.ko /rw/config
+```
+
+Next add to /rw/config/rc.local:
 ```
 modprobe udp_tunnel
 modprobe ip6_udp_tunnel
@@ -45,7 +52,9 @@ insmod /rw/config/wireguard.ko
 
 Then make it executable with `chmod +x /rw/config/rc.local` and run it with `/rw/config/rc.local`.
 
-Anti-leak firewall
+6. Re-start the vpn VM.
+
+Firewall Anti-leak & DNS Setup
 ---
 Add the following to `/rw/config/qubes-ip-change-hook`
 ```
