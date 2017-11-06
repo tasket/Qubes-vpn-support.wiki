@@ -7,7 +7,7 @@ Note: Debian templates are currently compiled on Fedora and this prevents Wiregu
 
 1. Make the kernel modules folder writable.
 
-In a fedora-25 based appVM, open a CLI/terminal and type:
+In a fedora-25 based appVM[1], open a CLI/terminal and type:
 ```
 sudo mkdir /newmodules
 sudo mount --bind /newmodules /lib/modules$(uname -r)
@@ -38,7 +38,7 @@ Then shutdown the template.
 
 5. Since module folders are read-only, load required modules from /rw/config using a script.
 
-In the vpn appVM run:
+In the vpn appVM run[1]:
 ```
 cp QubesIncoming/sourcevmname/wireguard.ko /rw/config
 ```
@@ -89,3 +89,7 @@ wg-quick up mullvad-se1 # Change se1 to us1 or other suitable location ID
 ```
 
 See linked [Mullvad howto](https://mullvad.net/guides/wireguard-and-mullvad-vpn/) page for additional details.
+
+NOTES
+---
+1. If using a vpn VM based on Fedora instead, perform steps 1 & 2 in a Fedora 25 template, skip steps 3 & 4 and use this `cp` command at the start of step 5: `cp /lib/modules/extra/wireguard.ko /rw/config`.
