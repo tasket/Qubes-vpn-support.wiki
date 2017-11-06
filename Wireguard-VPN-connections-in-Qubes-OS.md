@@ -9,20 +9,22 @@ Note: Debian templates are currently compiled on Fedora and this prevents Wiregu
 
 In a fedora-25 based appVM[1], open a CLI/terminal and type:
 ```
-sudo mkdir /newmodules
-sudo mount --bind /newmodules /lib/modules$(uname -r)
+sudo su -
+mkdir /newmodules
+cp -a /lib/modules/$(uname -r) /newmodules
+mount --bind /newmodules/$(uname -r) /lib/modules/$(uname -r)
 ```
 
 2. Install Wireguard.
 ```
-sudo dnf copr enable jdoss/wireguard
-sudo dnf install wireguard-dkms wireguard-tools
+dnf copr enable jdoss/wireguard
+dnf install wireguard-dkms wireguard-tools
 ```
 
 3. Copy the Wireguard module to a Debian-based appVM named 'vpn'.
 
 ```
-qvm-copy-to-vm vpn /lib/modules/extra/wireguard.ko
+qvm-copy-to-vm vpn /lib/modules/$(uname -r)/extra/wireguard.ko
 ```
 
 4. Switch to the debian-9 template and type:
