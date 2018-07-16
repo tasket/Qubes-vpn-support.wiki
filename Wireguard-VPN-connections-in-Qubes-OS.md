@@ -1,7 +1,11 @@
-A preliminary howto for connecting a Qubes R4.0 system via Wireguard VPN tunneling protocol using Mullvad.net as an example. Some info from Mullvad and wireguard.io are used here.
+A preliminary attempt at connecting a Qubes R4.0 system via Wireguard VPN tunneling protocol using Mullvad.net as an example. This method only worked for a brief time while Qubes 4 beta was transitioning between VM technologies, so I'm leaving this page here only as an archive.
 
-Installation on Debian 9
+Currently I recommend creating a template or Standalone VM (from a regular Debian 9 template), set it to HVM mode and `kernel` pref set to blank '', and then install the `wireguard` package. From there you can use `wg` directly or try out the wireguard example conf supplied with Qubes-vpn-support or qubes-tunnel.
+
 ---
+
+## Installation on Debian 9
+
 
 Note: Debian templates are currently compiled on Fedora and this prevents Wireguard's DKMS installation from working (gcc versions don't match). Therefore a fedora-25 template will be used for the first steps to retrieve a compatible binary.
 
