@@ -1,6 +1,4 @@
-## Wireguard Setup with Qubes-vpn-support
-
-Steps to get a wireguard VPN working in Qubes 4.0.1 & Debian 9 with DNS support and anti-leak firewall. This method puts the template itself in HVM mode, which should not affect existing VMs that are based on it.
+Steps to get a wireguard VPN working in Qubes 4.0.1 & Debian 9 with DNS support and anti-leak firewall. This method puts the template itself in HVM mode, which should not affect existing PVH VMs that are based on it.
 
 ### Wireguard Package Installation
 
