@@ -1,6 +1,6 @@
 Steps to get a wireguard VPN working in Qubes 4.0.1 & Debian 9 with DNS support and anti-leak firewall.
 
-This method puts the template itself in HVM mode, which can cause other VMs that are based on it to also run as HVM instead of PVH; this happens when the VM's `virt_mode` is set to 'default'. You can switch your VMs to explicitly use PVH mode, or change the template back to PVH (step 5) to prevent this from happening. However, the template may not be able to install future updates for the wireguard DKMS module if it is set to PVH mode.
+This method uses HVM mode in both the template and appVM to get the wireguard module installed and working. Unfortunately, the default Debian 9 kernel (4.9) may no longer work in a current Qubes HVM, so its recommended as a prerequisite to [upgrade to a newer kernel](https://wiki.debian.org/HowToUpgradeKernel) from testing such as *linux-image-4.19.0-2-amd64* inside the template. This should allow a Debian template to boot in HVM mode.
 
 ### Wireguard Package Installation
 
@@ -48,7 +48,7 @@ DKMS: install completed.
 
 4. Shutdown the template.
 
-5. Change template back to default PVH (optional):
+5. Change template back to default PVH (optional, see notes):
 ```
 dom0:~$ qvm-prefs d9 kernel --default
 dom0:~$ qvm-prefs d9 virt_mode --default
@@ -56,18 +56,18 @@ dom0:~$ qvm-prefs d9 virt_mode --default
 
 ### Configure Qubes VPN VM
 
-1. Copy the wireguard config (Mullvad example here) and [Qubes-vpn-support](https://github.com/tasket/Qubes-vpn-support) to the 'sys-vpn-wg' qube created earlier:
+1. Copy the wireguard config (Mullvad example here) and [Qubes-vpn-support](https://github.com/tasket/Qubes-vpn-support) to the *sys-vpn-wg* qube created earlier:
 
 ```
 appvm:~$ git clone https://github.com/tasket/Qubes-vpn-support.git
-appvm:~$ cd Qubes-vpn-support
-appvm:~/Qubes-vpn-support$ git log --show-signature -1; cd ..
+appvm:~$ cd Qubes-vpn-support; git log --show-signature -1; cd ..
 appvm:~$ qvm-copy Qubes-vpn-support
 appvm:~$ qvm-copy mullvad-us1.conf
 ```
 The `git log` step is optional: It verifies Qubes-vpn-support against my public key.
 
-2. Start a CLI in the 'sys-vpn-wg' qube to install the VPN scripts and config:
+2. Start a CLI in the 'sys-vpn-wg' qube to install the VPN scripts and config. When prompted for a username
+and password, leave them blank...
 
 ```
 $ cd QubesIncoming/appvm/Qubes-vpn-support
@@ -76,7 +76,7 @@ $ cd ..
 $ sudo cp mullvad-us1.conf /rw/config/vpn/vpn-client.conf
 ```
 
-3. Modify the qubes-vpn-handler service file to switch from openvpn to wireguard:
+3. Rename the qubes-vpn-handler service config to switch from openvpn to wireguard:
 ```
 $ cd /rw/config/qubes-vpn-handler.service.d
 $ sudo mv 10_wg.conf.example 10_wg.conf
@@ -86,6 +86,8 @@ $ sudo mv 10_wg.conf.example 10_wg.conf
 
 ### Notes
 
-* A reminder that wireguard is still _experimental_.
+* A reminder: Wireguard is still _experimental_.
 
 * See [Mullvad howto](https://mullvad.net/guides/wireguard-and-mullvad-vpn/) page for additional details.
+
+* Leaving the template in HVM mode can cause other VMs that are based on it to also run as HVM instead of PVH (the Qubes default); this happens when the appVM's `virt_mode` is set to 'default'. To avoid this, you can switch your appVMs to explicitly use PVH mode, or change the template back to PVH (step 5) to prevent this from happening. However, the template may not be able to install future updates for the wireguard DKMS module if it is set to PVH mode.
