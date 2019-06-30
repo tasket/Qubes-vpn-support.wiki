@@ -20,8 +20,8 @@ dom0:~$ qvm-service sys-vpn-wg vpn-handler-wg on
 2. Start the template VM, set the Debian default release and enable the unstable repository:
 
 ```
-d9:~$ echo 'APT::Default-Release "stable";' | sudo tee >/etc/apt/apt.conf.d/90default-release
-d9:~$ echo 'deb http://deb.debian.org/debian sid main' | sudo tee >/etc/apt/sources.list.d/sid.list
+d9:~$ echo 'APT::Default-Release "stable";' | sudo tee /etc/apt/apt.conf.d/90default-release
+d9:~$ echo 'deb http://deb.debian.org/debian sid main' | sudo tee /etc/apt/sources.list.d/sid.list
 ```
 
 3. Install the wireguard package:
